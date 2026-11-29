@@ -1,0 +1,35 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Удаление фотографии | ImageHub{% endblock %}
+
+{% block content %}
+
+<div class="confirm-container">
+
+    <h1>Удаление фотографии</h1>
+
+    <div class="confirm-image">
+        <img src="{{ image.file.url }}" alt="Фотография">
+    </div>
+
+    <p class="confirm-description">
+        Вы действительно хотите удалить эту фотографию? Это действие нельзя отменить.
+    </p>
+
+
+    <form method="post">
+        {% csrf_token %}
+
+        <button type="submit" class="confirm-button">
+            Удалить фотографию
+        </button>
+    </form>
+
+    <a href="{% url 'my_image_detail' myimage_id=image.id %}" class="cancel-button">
+        Отмена
+    </a>
+
+</div>
+
+{% endblock %}

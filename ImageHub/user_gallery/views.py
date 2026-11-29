@@ -70,3 +70,15 @@ class MyImageHideView(LoginRequiredMixin, View):
         image.save()
         return redirect('my_images')
 
+class MyImageDeleteView(LoginRequiredMixin, View):
+    login_url = 'login'
+
+    def get(self, request, myimage_id):
+        image = get_object_or_404(ImageModel, id=myimage_id,is_active=True, user=request.user)
+        return render(request, 'my_image_delete.html', {'image': image})
+
+    def post(self, request, myimage_id):
+        image = get_object_or_404(ImageModel, id=myimage_id, is_active=True, user=request.user)
+        image.delete()
+        return redirect('my_images')
+
