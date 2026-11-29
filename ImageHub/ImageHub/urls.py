@@ -26,6 +26,7 @@ urlpatterns = [
     path('', include('app_image.urls')),
     path('', include('app_category.urls')),
     path('users/', include('users.urls')),
+    path('', include('user_gallery.urls')),
 
 ]
 

@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     'app_image',
     'app_category',
     'users',
+    'user_gallery',
 ]
 
 MIDDLEWARE = [

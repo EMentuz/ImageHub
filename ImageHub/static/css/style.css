@@ -797,3 +797,141 @@ footer p {
     background: #f3e8ff;
     color: #7e22ce;
 }
+
+.image-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.action-btn {
+    display: inline-block;
+    padding: 9px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+/* Редактировать */
+.edit-btn {
+    background: #9333ea;
+    color: white;
+}
+
+.edit-btn:hover {
+    background: #7e22ce;
+}
+
+/* Скрыть */
+.hide-btn {
+    background: #f3e8ff;
+    color: #7e22ce;
+}
+
+.hide-btn:hover {
+    background: #e9d5ff;
+}
+
+/* Удалить */
+.delete-btn {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.delete-btn:hover {
+    background: #fecaca;
+}
+
+.image-edit-container {
+    max-width: 550px;
+    margin: 30px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.image-edit-container h1 {
+    margin-bottom: 25px;
+    color: #7e22ce;
+    font-size: 25px;
+    text-align: center;
+}
+
+.image-edit-container .image-container {
+    margin-bottom: 25px;
+}
+
+.image-edit-container .image-container img {
+    height: auto;
+    max-height: 300px;
+    object-fit: contain;
+}
+
+/* Форма */
+.image-edit-form p {
+    margin-bottom: 18px;
+}
+
+.image-edit-form label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.image-edit-form input,
+.image-edit-form textarea,
+.image-edit-form select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    border: 2px solid #e9d5ff;
+    border-radius: 8px;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.image-edit-form input:focus,
+.image-edit-form textarea:focus,
+.image-edit-form select:focus {
+    border-color: #9333ea;
+    box-shadow: 0 0 0 3px rgba(147, 51, 234, 0.12);
+}
+
+.image-edit-form button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    background: #9333ea;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.image-edit-form button:hover {
+    background: #7e22ce;
+}
+
+.image-edit-cancel {
+    display: block;
+    margin-top: 10px;
+    padding: 11px;
+    border: 2px solid #9333ea;
+    border-radius: 8px;
+    color: #9333ea;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.image-edit-cancel:hover {
+    background: #f3e8ff;
+}

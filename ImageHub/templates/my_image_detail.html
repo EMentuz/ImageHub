@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Мое фото | ImageHub{% endblock %}
+
+{% block content %}
+
+
+<div class="image-detail">
+
+    <!-- Фотография -->
+    <div class="image-container-detail">
+        <img src="{{ image.file.url }}" alt="{{ image.name }}">
+    </div>
+
+    <!-- Информация справа -->
+    <div class="image-info">
+
+        <h1>{{ image.name }}</h1>
+
+        <ul>
+            <li>Описание - {{ image.description|default:"Описание отсутствует" }}</li>
+            <li>Категория - {{ image.category }}</li>
+            <li>Дата публикации - {{ image.created_at }}</li>
+        </ul>
+
+    <div class="image-actions">
+    <a href="{% url 'edit_my_image' myimage_id=image.id %}" class="action-btn edit-btn">
+        ✏️ Редактировать
+    </a>
+
+    <a href="#" class="action-btn hide-btn">
+        👁️ Скрыть
+    </a>
+
+    <a href="#" class="action-btn delete-btn">
+        🗑️ Удалить
+    </a>
+</div>
+
+</div>
+
+{% endblock %}

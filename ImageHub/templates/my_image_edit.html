@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Мое фото | ImageHub{% endblock %}
+
+{% block content %}
+
+<div class="image-edit-container">
+
+    <h1>Редактирование</h1>
+
+    <div class="image-container">
+        <img src="{{ image.file.url }}" alt="Моя фотография">
+    </div>
+
+    <form method="post" enctype="multipart/form-data" class="image-edit-form">
+        {% csrf_token %}
+        {{ form }}
+
+        <button type="submit">Сохранить изменения</button>
+
+        <a href="{% url 'my_image_detail' image.id %}" class="image-edit-cancel">
+            Отмена
+        </a>
+    </form>
+
+</div>
+
+{% endblock %}
