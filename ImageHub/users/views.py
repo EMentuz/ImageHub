@@ -1,3 +1,4 @@
+from django.contrib.auth import logout
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.views import PasswordChangeView, PasswordChangeDoneView, PasswordResetView, \
     PasswordResetDoneView, PasswordResetConfirmView, PasswordResetCompleteView
@@ -128,3 +129,16 @@ class EditProfileView(LoginRequiredMixin, View):
             form.save()
             return redirect('profile')
         return render(request, 'profile/edit_profile.html', {'form': form})
+
+class DeleteProfileView(LoginRequiredMixin, View):
+    login_url = 'login'
+
+    def get(self, request):
+        return render(request, 'profile/profile_delete.html')
+
+    def post(self, request):
+        user = request.user
+        logout(request)
+        user.delete()
+
+        return redirect('main')

@@ -1,0 +1,19 @@
+ 
+{% extends 'base.html' %}
+
+{% block title %}Удаление профиля{% endblock %}
+
+{% block content %}
+<div class="profile-edit">
+    <h2>Удаление профиля</h2>
+
+    <p>Вы действительно хотите удалить свой аккаунт? Это действие нельзя отменить.</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Удалить профиль</button>
+    </form>
+
+    <a href="{% url 'profile' %}" class="cancel-button">Отмена</a>
+</div>
+{% endblock %}
