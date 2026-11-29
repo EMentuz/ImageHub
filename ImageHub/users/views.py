@@ -68,7 +68,7 @@ class UserPasswordChangeDoneView(PasswordChangeDoneView):
 
 @login_required(login_url='/users/login/')
 def profile(request):
-    return render (request, 'profile.html')
+    return render (request, 'profile/profile.html')
 
 class UserPasswordResetView(PasswordResetView):
     template_name = 'password_reset/password_reset_form.html'
@@ -117,15 +117,14 @@ class UserPasswordResetCompleteView(PasswordResetCompleteView):
 class EditProfileView(LoginRequiredMixin, View):
     login_url = 'login'
 
-
     def get(self, request):
         form = UserProfileForm(instance=request.user)
         # instance=request.user создает форму на основе данных текущего пользователя
-        return render(request, 'edit_profile/edit_profile.html', {'form':form})
+        return render(request, 'profile/edit_profile.html', {'form':form})
 
     def post(self, request):
         form = UserProfileForm(request.POST, instance=request.user)
         if form.is_valid():
             form.save()
             return redirect('profile')
-        return render(request, 'edit_profile/edit_profile.html', {'form': form})
+        return render(request, 'profile/edit_profile.html', {'form': form})
