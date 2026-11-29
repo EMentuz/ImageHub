@@ -935,3 +935,77 @@ footer p {
 .image-edit-cancel:hover {
     background: #f3e8ff;
 }
+
+/* Страница подтверждения скрытия фотографии */
+.confirm-container {
+    max-width: 400px;
+    margin: 25px auto;
+    padding: 20px;
+    box-sizing: border-box;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+/* Заголовок */
+.confirm-container h1 {
+    margin-bottom: 25px;
+    color: #7e22ce;
+    font-size: 26px;
+}
+
+/* Контейнер фотографии */
+.confirm-image {
+    margin-bottom: 25px;
+}
+
+/* Сама фотография */
+.confirm-image img {
+    max-width: 100%;
+    max-height: 250px;
+    width: auto;
+    height: auto;
+    margin: 0 auto;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+/* Основной вопрос */
+.confirm-description {
+    margin-bottom: 12px;
+    color: #292347;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+/* Предупреждение */
+.confirm-warning {
+    margin-bottom: 25px;
+    padding: 12px;
+    background: #f3e8ff;
+    border-radius: 8px;
+    color: #6b21a8;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Кнопка скрытия */
+.confirm-button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #9333ea;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.confirm-button:hover {
+    background: #7e22ce;
+}

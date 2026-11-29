@@ -1,4 +1,5 @@
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import render, get_object_or_404, redirect
 from django.db.models import Q
 from app.models import ImageModel, CategoryModel
@@ -38,7 +39,8 @@ def my_image_detail(request, myimage_id):
     image = get_object_or_404(ImageModel, id=myimage_id, is_active=True, user=user)
     return render(request, 'my_image_detail.html', {'image': image})
 
-class MyImageEditView(View):
+class MyImageEditView(LoginRequiredMixin, View):
+    login_url = 'login'
 
     def get(self, request, myimage_id):
         image = get_object_or_404(ImageModel, id=myimage_id, is_active=True, user=request.user)
@@ -53,3 +55,18 @@ class MyImageEditView(View):
             form.save()
             return redirect('my_image_detail', myimage_id=image.id)
         return render(request, 'my_image_edit.html', {'form': form, 'image': image})
+
+
+class MyImageHideView(LoginRequiredMixin, View):
+    login_url = 'login'
+
+    def get(self, request, myimage_id):
+        image = get_object_or_404(ImageModel, id=myimage_id, user=request.user)
+        return render(request, 'my_image_hide.html', {'image': image})
+
+    def post(self, request, myimage_id):
+        image = get_object_or_404(ImageModel, id=myimage_id, user=request.user)
+        image.is_active = False
+        image.save()
+        return redirect('my_images')
+

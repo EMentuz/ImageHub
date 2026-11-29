@@ -1,0 +1,38 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Скрытие фотографии | ImageHub{% endblock %}
+
+{% block content %}
+
+<div class="confirm-container">
+
+    <h1>Скрытие фотографии</h1>
+
+    <div class="confirm-image">
+        <img src="{{ image.file.url }}" alt="Фотография">
+    </div>
+
+    <p class="confirm-description">
+        Вы действительно хотите скрыть эту фотографию?
+    </p>
+
+    <p class="confirm-warning">
+        Она исчезнет из общей галереи, но останется в папке "Скрытые фото".
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <button type="submit" class="confirm-button">
+            Скрыть фотографию
+        </button>
+    </form>
+
+    <a href="{% url 'my_image_detail' myimage_id=image.id %}" class="cancel-button">
+        Отмена
+    </a>
+
+</div>
+
+{% endblock %}
