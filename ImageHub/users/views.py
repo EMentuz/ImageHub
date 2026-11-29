@@ -4,7 +4,7 @@ from django.contrib.auth.views import PasswordChangeView, PasswordChangeDoneView
 from django.shortcuts import render, redirect
 from django.urls import reverse_lazy
 from django.views import View
-from .forms import UserRegistrationForm, UserPasswordChangeForm, UserSetPasswordForm
+from .forms import UserRegistrationForm, UserPasswordChangeForm, UserSetPasswordForm, UserProfileForm
 from django.contrib.auth.decorators import login_required
 
 
@@ -113,3 +113,19 @@ class UserPasswordResetCompleteView(PasswordResetCompleteView):
         if not request.session.pop('password_reset_completed', False):
             return redirect('main')
         return super().dispatch(request, *args, **kwargs)
+
+class EditProfileView(LoginRequiredMixin, View):
+    login_url = 'login'
+
+
+    def get(self, request):
+        form = UserProfileForm(instance=request.user)
+        # instance=request.user создает форму на основе данных текущего пользователя
+        return render(request, 'edit_profile/edit_profile.html', {'form':form})
+
+    def post(self, request):
+        form = UserProfileForm(request.POST, instance=request.user)
+        if form.is_valid():
+            form.save()
+            return redirect('profile')
+        return render(request, 'edit_profile/edit_profile.html', {'form': form})
