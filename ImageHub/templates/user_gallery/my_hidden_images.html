@@ -35,7 +35,7 @@
         {% if images %}
         <div class="image-container"> <!-- Добавление контейнера для изображений -->
             {% for image in images %}
-            <a href="{% url 'my_image_detail' image.id %}">
+            <a href="{% url 'my_hidden_image_detail' image.id %}">
             <img src="{{ image.file.url }}">
         </a>
 

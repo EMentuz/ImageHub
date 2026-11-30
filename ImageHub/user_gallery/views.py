@@ -107,3 +107,8 @@ def hidden_images(request):
                                             'categories': categories, 'selected_category': category_id,
                                             'sort_by': sort_by, })
 
+@login_required(login_url='/users/login/')
+def my_hidden_image_detail(request, myimage_id):
+    user = request.user
+    image = get_object_or_404(ImageModel, id=myimage_id, is_active=False, user=user)
+    return render(request, 'user_gallery/my_hidden_image_detail.html', {'image': image})
