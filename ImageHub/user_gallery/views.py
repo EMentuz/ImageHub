@@ -82,3 +82,28 @@ class MyImageDeleteView(LoginRequiredMixin, View):
         image.delete()
         return redirect('my_images')
 
+@login_required(login_url='/users/login/')
+def hidden_images(request):
+    search_query = request.GET.get('q', '')
+    images = ImageModel.objects.filter(is_active=False,  user=request.user)
+    if search_query:
+        images = images.filter(
+            Q(name__icontains=search_query.lower()) |
+            Q(description__icontains=search_query.lower())
+        )
+
+    categories = CategoryModel.objects.all()
+    category_id = request.GET.get('category', '')
+    if category_id:
+        images = images.filter(category_id=category_id)
+
+    sort_by = request.GET.get('sort', 'newest')
+    if sort_by == 'oldest':
+        images = images.order_by('created_at')
+    else:
+        images = images.order_by('-created_at')
+
+    return render(request, 'user_gallery/my_hidden_images.html', {'images': images, 'search_query': search_query,
+                                            'categories': categories, 'selected_category': category_id,
+                                            'sort_by': sort_by, })
+

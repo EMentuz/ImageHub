@@ -27,6 +27,7 @@
 
                 {% else %}
                     <a href="{% url 'my_images' %}">Мои фото</a>
+                    <a href="{% url 'hidden_images' %}">Скрытые фото</a>
                     <a href="{% url 'profile' %}">{{user}}</a>
 
                 <form action="{% url 'logout' %}" method="post">
