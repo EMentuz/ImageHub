@@ -957,7 +957,11 @@ footer p {
 
 /* Контейнер фотографии */
 .confirm-image {
-    margin-bottom: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 15px auto;
 }
 
 /* Сама фотография */

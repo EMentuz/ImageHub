@@ -29,7 +29,7 @@ def my_images(request):
     else:
         images = images.order_by('-created_at')
 
-    return render(request, 'my_images.html', {'images': images, 'search_query': search_query,
+    return render(request, 'user_gallery/my_images.html', {'images': images, 'search_query': search_query,
                                             'categories': categories, 'selected_category': category_id,
                                             'sort_by': sort_by, })
 
@@ -37,7 +37,7 @@ def my_images(request):
 def my_image_detail(request, myimage_id):
     user = request.user
     image = get_object_or_404(ImageModel, id=myimage_id, is_active=True, user=user)
-    return render(request, 'my_image_detail.html', {'image': image})
+    return render(request, 'user_gallery/my_image_detail.html', {'image': image})
 
 class MyImageEditView(LoginRequiredMixin, View):
     login_url = 'login'
@@ -46,7 +46,7 @@ class MyImageEditView(LoginRequiredMixin, View):
         image = get_object_or_404(ImageModel, id=myimage_id, is_active=True, user=request.user)
         form = EditImageForm(instance=image)
 
-        return render(request, 'my_image_edit.html', {'form': form, 'image': image})
+        return render(request, 'user_gallery/my_image_edit.html', {'form': form, 'image': image})
 
     def post(self, request, myimage_id):
         image = get_object_or_404(ImageModel, id=myimage_id, is_active=True, user=request.user)
@@ -54,7 +54,7 @@ class MyImageEditView(LoginRequiredMixin, View):
         if form.is_valid():
             form.save()
             return redirect('my_image_detail', myimage_id=image.id)
-        return render(request, 'my_image_edit.html', {'form': form, 'image': image})
+        return render(request, 'user_gallery/my_image_edit.html', {'form': form, 'image': image})
 
 
 class MyImageHideView(LoginRequiredMixin, View):
@@ -62,7 +62,7 @@ class MyImageHideView(LoginRequiredMixin, View):
 
     def get(self, request, myimage_id):
         image = get_object_or_404(ImageModel, id=myimage_id, is_active=True, user=request.user)
-        return render(request, 'my_image_hide.html', {'image': image})
+        return render(request, 'user_gallery/my_image_hide.html', {'image': image})
 
     def post(self, request, myimage_id):
         image = get_object_or_404(ImageModel, id=myimage_id, is_active=True, user=request.user)
@@ -75,7 +75,7 @@ class MyImageDeleteView(LoginRequiredMixin, View):
 
     def get(self, request, myimage_id):
         image = get_object_or_404(ImageModel, id=myimage_id,is_active=True, user=request.user)
-        return render(request, 'my_image_delete.html', {'image': image})
+        return render(request, 'user_gallery/my_image_delete.html', {'image': image})
 
     def post(self, request, myimage_id):
         image = get_object_or_404(ImageModel, id=myimage_id, is_active=True, user=request.user)
